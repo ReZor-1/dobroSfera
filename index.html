@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДоброСфера — Помощь пожилым людям</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #88D8B0;
+            --light-green: #E0F7FA;
+            --accent-yellow: #FFF9C4;
+            --text-dark: #2C3E50;
+            --text-light: #555;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --coordinator-color: #9B59B6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: var(--text-dark);
+            background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary-green);
+            background: rgba(255,255,255,0.95);
+            border-radius: 0 0 20px 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2E8B57;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .profile-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            border: 2px solid #2E8B57;
+        }
+
+        .user-info {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-type {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(90deg, var(--light-green), var(--accent-yellow));
+            padding: 10px 0;
+            margin-top: 10px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 8px 15px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #2E8B57;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .hero-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            width: 45%;
+            min-width: 300px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-left: 10px solid var(--primary-green);
+        }
+
+        .role-card.elderly {
+            border-left-color: #FFB347;
+        }
+
+        .role-card.coordinator {
+            border-left-color: var(--coordinator-color);
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .role-card h2 {
+            font-size: 1.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 1rem;
+            margin: 10px 5px;
+            min-height: 48px;
+        }
+
+        .btn:hover {
+            background-color: #6bc596;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #FFB347;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e09b3a;
+        }
+
+        .btn-coordinator {
+            background-color: var(--coordinator-color);
+        }
+
+        .btn-coordinator:hover {
+            background-color: #8E44AD;
+        }
+
+        .btn-yellow {
+            background-color: #FBC02D;
+        }
+
+        .btn-yellow:hover {
+            background-color: #F9A825;
+        }
+
+        .donate-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contacts-footer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: rgba(255,255,255,0.9);
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .auth-container input,
+        .auth-container select,
+        .auth-container textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            min-height: 48px;
+        }
+
+        .auth-container input:focus,
+        .auth-container select:focus,
+        .auth-container textarea:focus {
+            border-color: var(--primary-green);
+            outline: none;
+        }
+
+        .user-type-selector {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .user-type-option {
+            padding: 15px 25px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-type-option:hover {
+            border-color: var(--primary-green);
+            background: rgba(136, 216, 176, 0.1);
+        }
+
+        .user-type-option.selected {
+            border-color: var(--primary-green);
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .user-type-option input {
+            margin-right: 8px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .dash-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .dash-card.blue { 
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%); 
+        }
+        
+        .dash-card.yellow { 
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%); 
+        }
+
+        .dash-card.purple {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+        }
+
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .green-dot { background-color: #4CAF50; }
+        .orange-dot { background-color: #FF9800; }
+        .red-dot { background-color: #F44336; }
+        .blue-dot { background-color: #2196F3; }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(136, 216, 176, 0.3);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 3px;
+            border: 1px solid var(--primary-green);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .tag.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .catalog-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .catalog-card h3 {
+            margin-top: 0;
+            color: var(--text-dark);
+        }
+
+        .catalog-card .location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .request-form textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            resize: none;
+            font-family: inherit;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.8);
+            box-sizing: border-box;
+        }
+
+        .request-form textarea:focus {
+            border-color: var(--primary-green);
+            outline: none;
+        }
+
+        .help-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .help-type-option {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .help-type-option:hover {
+            border-color: var(--primary-green);
+            background: rgba(136, 216, 176, 0.1);
+        }
+
+        .help-type-option.selected {
+            border-color: var(--primary-green);
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .help-type-option .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .volunteer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .volunteer-table th {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 2px solid #ccc;
+            font-weight: 600;
+        }
+
+        .volunteer-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .volunteer-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .volunteer-table tr:hover {
+            background: rgba(136, 216, 176, 0.1);
+        }
+
+        .news-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .news-item .date {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .news-item h3 {
+            margin: 10px 0;
+        }
+
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .donation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .donation-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .donation-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .donation-card h3 {
+            margin: 15px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-green), #6bc596);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .back-btn:hover {
+            color: #666;
+        }
+
+        .auth-link {
+            color: #2E8B57;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            color: var(--text-dark);
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .filter-bar input:focus,
+        .filter-bar select:focus {
+            border-color: var(--primary-green);
+            outline: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            margin: 20px 0 10px;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-card {
+                width: 48%;
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 15px 0;
+                border-radius: 0 0 15px 15px;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+                padding: 0 10px;
+            }
+
+            .header-controls {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+
+            nav {
+                flex-direction: column;
+                padding: 5px;
+                gap: 2px;
+            }
+
+            nav a {
+                padding: 10px;
+                border-radius: 8px;
+                font-size: 0.9rem;
+            }
+
+            .hero-section {
+                flex-direction: column;
+                gap: 20px;
+                margin-top: 20px;
+                padding: 0 5px;
+            }
+
+            .role-card {
+                width: 100%;
+                min-width: auto;
+                padding: 25px 20px;
+            }
+
+            .role-card h2 {
+                font-size: 1.4rem;
+            }
+
+            .user-type-selector {
+                flex-direction: column;
+            }
+
+            .help-type-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .donation-options {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .volunteer-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .contacts-footer {
+                position: static;
+                text-align: center;
+                margin: 30px auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">ДоброСфера</h1>
+            <p class="subtitle">Сайт для волонтёрского движения помощи пожилым людям</p>
+            
+            <div class="header-controls">
+                <div class="user-info hidden" id="userInfo">
+                    <div class="user-name" id="userName">Пользователь</div>
+                    <div class="user-type" id="userTypeLabel">Тип</div>
+                </div>
+                <div class="profile-icon hidden" id="profileBtn" onclick="showScreen('profile')">
+                    👤
+                </div>
+            </div>
+
+            <nav id="mainNav">
+                <a href="#" onclick="showScreen('home')">Главная</a>
+                <a href="#" onclick="showScreen('news')" class="hidden nav-news">Новости</a>
+                <a href="#" onclick="showScreen('catalog')" class="nav-catalog hidden">Каталог</a>
+                <a href="#" onclick="showScreen('calendar')" class="nav-calendar hidden">Календарь</a>
+                <a href="#" onclick="showScreen('donate')" class="nav-donate">Пожертвовать</a>
+                <a href="#" onclick="showScreen('admin')" class="nav-admin hidden">Админ-панель</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <div id="home" class="screen active">
+        <div class="container">
+            <div class="hero-section">
+                <div class="role-card">
+                    <h2>Вы волонтёр?</h2>
+                    <p>Присоединяйтесь к нашей команде и дарите заботу.</p>
+                    <button class="btn" onclick="goToAuth('volunteer')">Войти как волонтёр</button>
+                </div>
+
+                <div class="role-card elderly">
+                    <h2>Вам нужна помощь?</h2>
+                    <p>Мы поможем решить бытовые вопросы и подарим общение.</p>
+                    <button class="btn btn-secondary" onclick="goToAuth('elderly')">Войти как нуждающийся</button>
+                </div>
+
+                <div class="role-card coordinator">
+                    <h2>Координатор?</h2>
+                    <p>Управляйте заявками и волонтёрами.</p>
+                    <button class="btn btn-coordinator" onclick="goToAuth('coordinator')">Войти как координатор</button>
+                </div>
+            </div>
+
+            <div class="donate-section">
+                <button class="btn" style="background-color: #FF8C69; font-size: 1.2rem; padding: 15px 40px;" onclick="showScreen('donate')">Сделать пожертвование</button>
+            </div>
+
+            <div class="contacts-footer">
+                <strong>Наши контакты:</strong><br>
+                +7 (999) 000-00-00<br>
+                +7 (999) 111-11-11
+            </div>
+        </div>
+    </div>
+
+    <!-- АВТОРИЗАЦИЯ -->
+    <div id="login" class="screen">
+        <div class="container">
+            <div class="auth-container">
+                <h2 class="auth-title">Вход</h2>
+                <form onsubmit="event.preventDefault(); handleLogin();">
+                    <input type="tel" id="loginPhone" placeholder="Номер телефона" required>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <button type="submit" class="btn" style="width: 100%;">Войти</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 0.9rem;">
+                    Нет аккаунта? <a class="auth-link" onclick="showScreen('register')">Зарегистрироваться</a>
+                </p>
+                <button onclick="showScreen('home')" class="back-btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <div id="register" class="screen">
+        <div class="container">
+            <div class="auth-container" style="max-width: 600px;">
+                <h2 class="auth-title">Регистрация</h2>
+                
+                <div class="user-type-selector">
+                    <label class="user-type-option" onclick="selectUserType('volunteer')">
+                        <input type="radio" name="regUserType" value="volunteer">
+                        🤝 Волонтёр
+                    </label>
+                    <label class="user-type-option" onclick="selectUserType('elderly')">
+                        <input type="radio" name="regUserType" value="elderly">
+                        👴 Нуждающийся в помощи
+                    </label>
+                    <label class="user-type-option" onclick="selectUserType('coordinator')">
+                        <input type="radio" name="regUserType" value="coordinator">
+                        📋 Координатор
+                    </label>
+                </div>
+
+                <form onsubmit="event.preventDefault(); handleRegister();">
+                    <input type="text" id="regName" placeholder="ФИО" required>
+                    <input type="tel" id="regPhone" placeholder="Номер телефона" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="text" id="regLocation" placeholder="Город/Район" required>
+                    <input type="password" id="regPassword" placeholder="Пароль" required>
+                    
+                    <div id="volunteerFields" class="hidden">
+                        <textarea id="regVolunteerInfo" placeholder="Расскажите о себе, ваших навыках и когда вы можете помогать"></textarea>
+                        <div style="text-align: left; margin: 15px 0;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: 600;">Теги помощи:</label>
+                            <label><input type="checkbox" value="transport"> 🚗 Транспорт</label>
+                            <label><input type="checkbox" value="pharmacy"> 💊 Аптека</label>
+                            <label><input type="checkbox" value="shopping"> 🛒 Продукты</label>
+                            <label><input type="checkbox" value="company"> 👥 Компания</label>
+                            <label><input type="checkbox" value="housework"> 🏠 Помощь по дому</label>
+                            <label><input type="checkbox" value="doctor"> 🏥 Сопровождение к врачу</label>
+                        </div>
+                    </div>
+
+                    <div id="elderlyFields" class="hidden">
+                        <textarea id="regElderlyInfo" placeholder="Опишите, какая помощь вам нужна"></textarea>
+                        <div style="text-align: left; margin: 15px 0;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: 600;">Какая помощь нужна:</label>
+                            <label><input type="checkbox" value="transport"> 🚗 Транспорт</label>
+                            <label><input type="checkbox" value="pharmacy"> 💊 Аптека</label>
+                            <label><input type="checkbox" value="shopping"> 🛒 Продукты</label>
+                            <label><input type="checkbox" value="company"> 👥 Компания</label>
+                            <label><input type="checkbox" value="housework"> 🏠 Помощь по дому</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Зарегистрироваться</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 0.9rem;">
+                    Уже есть аккаунт? <a class="auth-link" onclick="showScreen('login')">Войти</a>
+                </p>
+                <button onclick="showScreen('home')" class="back-btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛИЧНЫЙ КАБИНЕТ НУЖДАЮЩЕГОСЯ -->
+    <div id="elderlyDashboard" class="screen">
+        <div class="container">
+            <h2 class="section-title">Личный кабинет</h2>
+            <div class="dashboard-grid">
+                <div class="dash-card blue">
+                    <h2>📝 Оставить заявку</h2>
+                    <p>Выберите тип помощи и опишите вашу проблему</p>
+                    <button class="btn" onclick="showScreen('createRequest')">Создать заявку</button>
+                </div>
+
+                <div class="dash-card yellow">
+                    <h2>📊 Мои заявки</h2>
+                    <p>Просмотр статуса ваших заявок и история помощи</p>
+                    <button class="btn btn-yellow" onclick="showScreen('myRequests')">Просмотреть</button>
+                </div>
+
+                <div class="dash-card purple">
+                    <h2>👥 Волонтёры</h2>
+                    <p>Список волонтёров, которые помогают вам</p>
+                    <button class="btn" style="background-color: #9B59B6;" onclick="showScreen('myVolunteers')">Показать</button>
+                </div>
+            </div>
+            <button onclick="logout()" class="back-btn" style="max-width: 300px; margin: 30px auto 0; display: block;">← Выйти</button>
+        </div>
+    </div>
+
+    <!-- ЛИЧНЫЙ КАБИНЕТ ВОЛОНТЁРА -->
+    <div id="volunteerDashboard" class="screen">
+        <div class="container">
+            <h2 class="section-title">Кабинет волонтёра</h2>
+            <div class="dashboard-grid">
+                <div class="dash-card blue">
+                    <h2>📋 Доступные заявки</h2>
+                    <p>Помогите тем, кто в этом нуждается</p>
+                    <button class="btn" onclick="showScreen('availableRequests')">Посмотреть</button>
+                </div>
+
+                <div class="dash-card yellow">
+                    <h2>✅ Люди, которым вы помогаете</h2>
+                    <p>Список тех, кому вы оказываете помощь</p>
+                    <button class="btn btn-yellow" onclick="showScreen('myElderly')">Показать</button>
+                </div>
+
+                <div class="dash-card purple">
+                    <h2>📈 Моя статистика</h2>
+                    <p>Количество выполненных заявок</p>
+                    <button class="btn" style="background-color: #9B59B6;" onclick="showScreen('volunteerStats')">Показать</button>
+                </div>
+            </div>
+            <button onclick="logout()" class="back-btn" style="max-width: 300px; margin: 30px auto 0; display: block;">← Выйти</button>
+        </div>
+    </div>
+
+    <!-- КАБИНЕТ КООРДИНАТОРА -->
+    <div id="coordinatorDashboard" class="screen">
+        <div class="container">
+            <h2 class="section-title">Панель координатора</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Активных волонтёров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Нуждающихся</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Заявок в работе</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Выполнено за месяц</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card blue">
+                    <h2>👥 Управление пользователями</h2>
+                    <button class="btn" onclick="showScreen('adminUsers')">Управление</button>
+                </div>
+
+                <div class="dash-card yellow">
+                    <h2>📋 Все заявки</h2>
+                    <button class="btn btn-yellow" onclick="showScreen('adminRequests')">Просмотр</button>
+                </div>
+
+                <div class="dash-card purple">
+                    <h2>📊 Отчёты и статистика</h2>
+                    <button class="btn" style="background-color: #9B59B6;" onclick="showScreen('adminReports')">Сформировать</button>
+                </div>
+            </div>
+            <button onclick="logout()" class="back-btn" style="max-width: 300px; margin: 30px auto 0; display: block;">← Выйти</button>
+        </div>
+    </div>
+
+    <!-- СОЗДАНИЕ ЗАЯВКИ -->
+    <div id="createRequest" class="screen">
+        <div class="container">
+            <div class="dash-card" style="max-width: 800px; margin: 0 auto;">
+                <h2 style="text-align: center;">📝 Новая заявка на помощь</h2>
+                
+                <div class="help-type-selector">
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">🛒</div>
+                        <div>Доставка продуктов</div>
+                    </div>
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">💊</div>
+                        <div>Аптека</div>
+                    </div>
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">🏥</div>
+                        <div>Сопровождение к врачу</div>
+                    </div>
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">🚗</div>
+                        <div>Транспорт</div>
+                    </div>
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">🏠</div>
+                        <div>Помощь по дому</div>
+                    </div>
+                    <div class="help-type-option" onclick="selectHelpType(this)">
+                        <div class="icon">👥</div>
+                        <div>Компания/общение</div>
+                    </div>
+                </div>
+
+                <div class="request-form">
+                    <label style="font-weight: bold;">Подробное описание:</label>
+                    <textarea placeholder="Опишите, что именно нужно сделать, удобное время и другие детали..."></textarea>
+                    
+                    <div style="margin: 20px 0;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600;">📍 Адрес:</label>
+                        <input type="text" placeholder="Город, улица, дом, квартира" style="width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px;">
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600;">📞 Контактный телефон:</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__" style="width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px;">
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                        <button class="btn" style="flex: 1; min-width: 200px;" onclick="submitRequest()">Отправить заявку</button>
+                        <button class="btn" style="background-color: #999; flex: 1; min-width: 200px;" onclick="showScreen('elderlyDashboard')">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОИ ЗАЯВКИ -->
+    <div id="myRequests" class="screen">
+        <div class="container">
+            <h2 class="section-title">Мои заявки</h2>
+            <div class="dash-card blue" style="max-width: 900px; margin: 0 auto;">
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <h3>Заявок пока нет</h3>
+                    <p>Вы ещё не создавали заявки на помощь. Нажмите кнопку ниже, чтобы создать первую заявку.</p>
+                    <button class="btn" onclick="showScreen('createRequest')" style="margin-top: 20px;">Создать заявку</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('elderlyDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВОЛОНТЁРЫ (для нуждающихся) -->
+    <div id="myVolunteers" class="screen">
+        <div class="container">
+            <h2 class="section-title">Волонтёры</h2>
+            <div class="dash-card blue" style="max-width: 900px; margin: 0 auto;">
+                <div class="empty-state">
+                    <div class="icon">👥</div>
+                    <h3>Волонтёров пока нет</h3>
+                    <p>Как только волонтёры откликнутся на ваши заявки, они появятся здесь.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('elderlyDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДОСТУПНЫЕ ЗАЯВКИ (для волонтёров) -->
+    <div id="availableRequests" class="screen">
+        <div class="container">
+            <h2 class="section-title">Доступные заявки</h2>
+            <div class="dash-card blue" style="max-width: 900px; margin: 0 auto;">
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <h3>Заявок пока нет</h3>
+                    <p>В данный момент нет доступных заявок. Загляните позже!</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('volunteerDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛЮДИ, КОТОРЫМ ПОМОГАЕТ ВОЛОНТЁР -->
+    <div id="myElderly" class="screen">
+        <div class="container">
+            <h2 class="section-title">Люди, которым вы помогаете</h2>
+            <div class="dash-card yellow" style="max-width: 900px; margin: 0 auto;">
+                <div class="empty-state">
+                    <div class="icon">👴</div>
+                    <h3>Пока никого нет</h3>
+                    <p>Вы ещё не взяли ни одну заявку. Просмотрите доступные заявки и помогите тем, кто в этом нуждается!</p>
+                    <button class="btn btn-yellow" onclick="showScreen('availableRequests')" style="margin-top: 20px;">Смотреть заявки</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('volunteerDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТАТИСТИКА ВОЛОНТЁРА -->
+    <div id="volunteerStats" class="screen">
+        <div class="container">
+            <h2 class="section-title">Моя статистика</h2>
+            <div class="dash-card purple" style="max-width: 700px; margin: 0 auto;">
+                <div class="empty-state">
+                    <div class="icon">📊</div>
+                    <h3>Статистика пуста</h3>
+                    <p>Вы ещё не выполнили ни одной заявки. Начните помогать людям, и здесь появится ваша статистика!</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('volunteerDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАТАЛОГ ВОЛОНТЁРОВ (для нуждающихся) -->
+    <div id="catalogVolunteers" class="screen">
+        <div class="container">
+            <h2 class="section-title">Каталог волонтёров</h2>
+            
+            <div class="filter-bar">
+                <input type="text" id="volunteerSearch" placeholder="🔍 Поиск волонтёров..." style="flex: 1; min-width: 200px;">
+                <select id="volunteerTagFilter" onchange="filterVolunteers()">
+                    <option value="">Все теги</option>
+                    <option value="transport">🚗 Транспорт</option>
+                    <option value="pharmacy">💊 Аптека</option>
+                    <option value="shopping">🛒 Продукты</option>
+                    <option value="company">👥 Компания</option>
+                    <option value="housework">🏠 Помощь по дому</option>
+                    <option value="doctor">🏥 Сопровождение к врачу</option>
+                </select>
+            </div>
+
+            <div class="catalog-grid" id="volunteerCatalogContainer">
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <div class="icon">👥</div>
+                    <h3>Волонтёров пока нет</h3>
+                    <p>Как только волонтёры зарегистрируются, они появятся здесь.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('elderlyDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАТАЛОГ НУЖДАЮЩИХСЯ (для волонтёров) -->
+    <div id="catalogElderly" class="screen">
+        <div class="container">
+            <h2 class="section-title">Люди, нуждающиеся в помощи</h2>
+            
+            <div class="filter-bar">
+                <input type="text" id="elderlySearch" placeholder="🔍 Поиск..." style="flex: 1; min-width: 200px;">
+                <select id="elderlyTagFilter" onchange="filterElderly()">
+                    <option value="">Все теги</option>
+                    <option value="transport">🚗 Транспорт</option>
+                    <option value="pharmacy">💊 Аптека</option>
+                    <option value="shopping">🛒 Продукты</option>
+                    <option value="company">👥 Компания</option>
+                    <option value="housework">🏠 Помощь по дому</option>
+                </select>
+            </div>
+
+            <div class="catalog-grid" id="elderlyCatalogContainer">
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <div class="icon">👴</div>
+                    <h3>Заявок пока нет</h3>
+                    <p>Как только нуждающиеся создадут заявки, они появятся здесь.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('volunteerDashboard')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОБЩИЙ КАТАЛОГ (для координаторов) -->
+    <div id="catalog" class="screen">
+        <div class="container">
+            <h2 class="section-title">Каталог</h2>
+            
+            <div class="filter-bar">
+                <input type="text" placeholder="🔍 Поиск..." style="flex: 1; min-width: 200px;">
+                <select>
+                    <option>Все типы</option>
+                    <option>Волонтёры</option>
+                    <option>Нуждающиеся</option>
+                </select>
+                <select>
+                    <option>Все теги</option>
+                    <option>🚗 Транспорт</option>
+                    <option>💊 Аптека</option>
+                    <option>🛒 Продукты</option>
+                    <option>👥 Компания</option>
+                    <option>🏠 Помощь по дому</option>
+                </select>
+                <button class="btn" style="margin: 0;">Применить</button>
+            </div>
+
+            <div class="empty-state">
+                <div class="icon">📋</div>
+                <h3>Каталог пуст</h3>
+                <p>Пока нет зарегистрированных пользователей.</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('home')" class="btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- НОВОСТИ И СОБЫТИЯ -->
+    <div id="news" class="screen">
+        <div class="container">
+            <h2 class="section-title">Новости и события</h2>
+            
+            <div class="news-item">
+                <div class="date">📅 15 июня 2026</div>
+                <h3>🎉 День добра в нашем городе</h3>
+                <p>Приглашаем всех волонтёров и нуждающихся на ежегодный праздник! Будут концерты, мастер-классы и возможность познакомиться с новыми людьми.</p>
+                <button class="btn">Подробнее</button>
+            </div>
+
+            <div class="news-item">
+                <div class="date">📅 20 июня 2026</div>
+                <h3>📢 Набор новых волонтёров</h3>
+                <p>Мы запускаем наш проект! Если вы хотите помогать пожилым людям, присоединяйтесь к нашей команде. Обучение и поддержка гарантированы.</p>
+                <button class="btn">Подать заявку</button>
+            </div>
+
+            <div class="news-item">
+                <div class="date">📅 25 июня 2026</div>
+                <h3>☕ Открытие клуба общения</h3>
+                <p>Приглашаем пожилых людей на еженедельные встречи клуба общения. Чай, интересные беседы и новые знакомства!</p>
+                <button class="btn">Записаться</button>
+            </div>
+
+            <div class="news-item">
+                <div class="date">📅 30 июня 2026</div>
+                <h3>📚 Обучение волонтёров</h3>
+                <p>Первый тренинг для новых волонтёров. Научимся правильно общаться с пожилыми людьми и оказывать помощь.</p>
+                <button class="btn">Записаться</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('home')" class="btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАЛЕНДАРЬ МЕРОПРИЯТИЙ -->
+    <div id="calendar" class="screen">
+        <div class="container">
+            <h2 class="section-title">Календарь мероприятий</h2>
+            
+            <div class="dash-card" style="max-width: 800px; margin: 0 auto;">
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color: var(--primary-green);">📅 Июнь 2026</h3>
+                </div>
+                
+                <div class="news-item">
+                    <div class="date">📅 15 июня 2026, 14:00</div>
+                    <h3>🎉 День добра</h3>
+                    <p>📍 Центральный парк</p>
+                    <p>Праздничное мероприятие для всех участников проекта</p>
+                    <button class="btn">Записаться</button>
+                </div>
+
+                <div class="news-item">
+                    <div class="date">📅 25 июня 2026, 16:00</div>
+                    <h3>☕ Встреча клуба общения</h3>
+                    <p>📍 Библиотека №5</p>
+                    <p>Еженедельная встреча для пожилых людей</p>
+                    <button class="btn">Записаться</button>
+                </div>
+
+                <div class="news-item">
+                    <div class="date">📅 30 июня 2026, 11:00</div>
+                    <h3>📚 Обучение волонтёров</h3>
+                    <p>📍 Офис ДоброСферы</p>
+                    <p>Тренинг по общению с пожилыми людьми</p>
+                    <button class="btn">Записаться</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('home')" class="btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОЖЕРТВОВАНИЯ -->
+    <div id="donate" class="screen">
+        <div class="container">
+            <h2 class="section-title">Поддержать проект</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 30px;">
+                Мы только начинаем нашу работу. Ваша поддержка поможет нам развиваться и помогать большему количеству людей!
+            </p>
+            
+            <div class="donation-options">
+                <div class="donation-card">
+                    <div class="icon">💳</div>
+                    <h3>ЮMoney</h3>
+                    <p>Быстрый перевод с карты или электронного кошелька</p>
+                    <button class="btn" onclick="alert('Реквизиты:\nКошелёк: пока не создан\nПроект только запускается')">Перейти к оплате</button>
+                </div>
+
+                <div class="donation-card">
+                    <div class="icon">📱</div>
+                    <h3>СБП (Система быстрых платежей)</h3>
+                    <p>Мгновенный перевод по номеру телефона</p>
+                    <button class="btn btn-secondary" onclick="alert('QR-код будет доступен после запуска проекта')">Показать QR-код</button>
+                </div>
+
+                <div class="donation-card">
+                    <div class="icon">🏦</div>
+                    <h3>Банковский перевод</h3>
+                    <p>Реквизиты для перевода</p>
+                    <button class="btn" style="background-color: #9B59B6;" onclick="alert('Реквизиты будут доступны после регистрации организации')">Показать реквизиты</button>
+                </div>
+            </div>
+
+            <div class="dash-card yellow" style="max-width: 800px; margin: 30px auto;">
+                <h3 style="text-align: center;">📊 Отчёт об использовании средств</h3>
+                <div class="empty-state">
+                    <div class="icon">📊</div>
+                    <h3>Отчётов пока нет</h3>
+                    <p>Мы только начинаем свою работу. Как только появятся первые пожертвования, мы обязательно опубликуем подробные отчёты об их использовании.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('home')" class="btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- АДМИН-ПАНЕЛЬ -->
+    <div id="admin" class="screen">
+        <div class="container">
+            <h2 class="section-title">Административная панель</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Волонтёров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">0</div>
+                    <div class="label">Нуждающихся</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #FFB347, #FF9800);">
+                    <div class="number">0</div>
+                    <div class="label">Активных заявок</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50, #45a049);">
+                    <div class="number">0</div>
+                    <div class="label">Выполнено в этом месяце</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card blue">
+                    <h2>👥 Пользователи</h2>
+                    <p>Управление аккаунтами волонтёров и нуждающихся</p>
+                    <button class="btn" onclick="showScreen('adminUsers')">Управление</button>
+                </div>
+
+                <div class="dash-card yellow">
+                    <h2>📋 Заявки</h2>
+                    <p>Просмотр и распределение заявок</p>
+                    <button class="btn btn-yellow" onclick="showScreen('adminRequests')">Все заявки</button>
+                </div>
+
+                <div class="dash-card purple">
+                    <h2>📊 Отчёты</h2>
+                    <p>Статистика и аналитика</p>
+                    <button class="btn" style="background-color: #9B59B6;" onclick="showScreen('adminReports')">Сформировать</button>
+                </div>
+
+                <div class="dash-card" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e);">
+                    <h2>📢 Рассылка</h2>
+                    <p>Отправить уведомление пользователям</p>
+                    <button class="btn" style="background-color: #e17055;" onclick="alert('Форма рассылки')">Создать</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('home')" class="btn">← На главную</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ -->
+    <div id="adminUsers" class="screen">
+        <div class="container">
+            <h2 class="section-title">Управление пользователями</h2>
+            <div class="dash-card blue">
+                <div class="empty-state">
+                    <div class="icon">👥</div>
+                    <h3>Пользователей пока нет</h3>
+                    <p>Как только пользователи зарегистрируются, они появятся здесь.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('admin')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВСЕ ЗАЯВКИ -->
+    <div id="adminRequests" class="screen">
+        <div class="container">
+            <h2 class="section-title">Все заявки</h2>
+            <div class="dash-card yellow">
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <h3>Заявок пока нет</h3>
+                    <p>Как только пользователи создадут заявки, они появятся здесь.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('admin')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОТЧЁТЫ -->
+    <div id="adminReports" class="screen">
+        <div class="container">
+            <h2 class="section-title">Отчёты и статистика</h2>
+            <div class="dash-card purple">
+                <div class="empty-state">
+                    <div class="icon">📊</div>
+                    <h3>Отчётов пока нет</h3>
+                    <p>Проект только запускается. Статистика появится после начала работы.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="showScreen('admin')" class="btn">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = '';
+        let currentUser = null;
+
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            // Показываем/скрываем навигацию
+            const navItems = document.querySelectorAll('nav a');
+            if (currentUser) {
+                document.getElementById('userInfo').classList.remove('hidden');
+                document.getElementById('profileBtn').classList.remove('hidden');
+                
+                // Показываем нужные пункты меню в зависимости от типа
+                document.querySelectorAll('.nav-news, .nav-catalog, .nav-calendar, .nav-donate, .nav-admin').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                
+                if (currentUserType === 'elderly') {
+                    document.querySelectorAll('.nav-news, .nav-donate, .nav-catalog').forEach(el => el.classList.remove('hidden'));
+                } else if (currentUserType === 'volunteer') {
+                    document.querySelectorAll('.nav-news, .nav-catalog, .nav-calendar, .nav-donate').forEach(el => el.classList.remove('hidden'));
+                } else if (currentUserType === 'coordinator') {
+                    document.querySelectorAll('.nav-news, .nav-admin, .nav-donate, .nav-catalog').forEach(el => el.classList.remove('hidden'));
+                }
+            } else {
+                document.getElementById('userInfo').classList.add('hidden');
+                document.getElementById('profileBtn').classList.add('hidden');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        function goToAuth(type) {
+            currentUserType = type;
+            showScreen('login');
+        }
+
+        function selectUserType(type) {
+            document.querySelectorAll('.user-type-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.querySelector(`input[value="${type}"]`).checked = true;
+            
+            // Показываем нужные поля
+            document.getElementById('volunteerFields').classList.add('hidden');
+            document.getElementById('elderlyFields').classList.add('hidden');
+            
+            if (type === 'volunteer') {
+                document.getElementById('volunteerFields').classList.remove('hidden');
+            } else if (type === 'elderly') {
+                document.getElementById('elderlyFields').classList.remove('hidden');
+            }
+        }
+
+        function handleLogin() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (phone && password) {
+                // Имитация входа
+                currentUser = {
+                    name: 'Иванов Иван',
+                    phone: phone,
+                    type: currentUserType
+                };
+                
+                document.getElementById('userName').textContent = currentUser.name;
+                
+                const typeLabels = {
+                    'volunteer': 'Волонтёр',
+                    'elderly': 'Нуждающийся',
+                    'coordinator': 'Координатор'
+                };
+                document.getElementById('userTypeLabel').textContent = typeLabels[currentUserType];
+                
+                if (currentUserType === 'volunteer') {
+                    showScreen('volunteerDashboard');
+                } else if (currentUserType === 'elderly') {
+                    showScreen('elderlyDashboard');
+                } else if (currentUserType === 'coordinator') {
+                    showScreen('coordinatorDashboard');
+                }
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            currentUser = {
+                name: name,
+                type: currentUserType
+            };
+            
+            document.getElementById('userName').textContent = name;
+            
+            const typeLabels = {
+                'volunteer': 'Волонтёр',
+                'elderly': 'Нуждающийся',
+                'coordinator': 'Координатор'
+            };
+            document.getElementById('userTypeLabel').textContent = typeLabels[currentUserType];
+            
+            if (currentUserType === 'volunteer') {
+                showScreen('volunteerDashboard');
+            } else if (currentUserType === 'elderly') {
+                showScreen('elderlyDashboard');
+            } else if (currentUserType === 'coordinator') {
+                showScreen('coordinatorDashboard');
+            }
+        }
+
+        function logout() {
+            currentUserType = '';
+            currentUser = null;
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
+            showScreen('home');
+        }
+
+        function selectHelpType(element) {
+            document.querySelectorAll('.help-type-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function submitRequest() {
+            alert('✅ Заявка успешно создана!\n\nБлижайшие волонтёры получат уведомление.');
+            showScreen('elderlyDashboard');
+        }
+
+        // Фильтрация волонтёров
+        function filterVolunteers() {
+            const search = document.getElementById('volunteerSearch').value.toLowerCase();
+            const tagFilter = document.getElementById('volunteerTagFilter').value;
+            
+            // Здесь будет логика фильтрации, когда появятся данные
+            console.log('Filter volunteers:', search, tagFilter);
+        }
+
+        // Фильтрация нуждающихся
+        function filterElderly() {
+            const search = document.getElementById('elderlySearch').value.toLowerCase();
+            const tagFilter = document.getElementById('elderlyTagFilter').value;
+            
+            // Здесь будет логика фильтрации, когда появятся данные
+            console.log('Filter elderly:', search, tagFilter);
+        }
+
+        // Поиск по тегам
+        document.addEventListener('DOMContentLoaded', function() {
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
